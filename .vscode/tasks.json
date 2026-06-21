@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "shell",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "command": "cube-cmake --build build/Debug",
+            "problemMatcher": [],
+            "detail": "编译固件（Debug）"
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "cube-cmake --build build/Debug --clean-first",
+            "problemMatcher": [],
+            "detail": "完全重新编译"
+        },
+        {
+            "label": "Flash (ST-Link CLI)",
+            "type": "shell",
+            "command": "cmd /c chcp 437 >nul && ST-LINK_CLI.exe -c SWD UR -P build/Debug/${workspaceFolderBasename}.hex -Rst",
+            "problemMatcher": [],
+            "detail": "通过 ST-Link 烧录固件"
+        },
+        {
+            "label": "Build & Flash",
+            "type": "shell",
+            "command": "cube-cmake --build build/Debug && cmd /c chcp 437 >nul && ST-LINK_CLI.exe -c SWD UR -P build/Debug/${workspaceFolderBasename}.hex -Rst",
+            "problemMatcher": [],
+            "detail": "编译 + 烧录一键完成"
+        },
+        {
+            "label": "Erase",
+            "type": "shell",
+            "command": "ST-LINK_CLI.exe -c SWD UR -ME -Rst",
+            "problemMatcher": [],
+            "detail": "全片擦除"
+        }
+    ]
+}
